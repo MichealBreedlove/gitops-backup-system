@@ -18,13 +18,15 @@ This guide walks through deploying the backup pipeline on a new node in the home
 
 ## Step 1 — Clone the Repository
 
+Use a private backup repository containing the scripts and workflow. Replace `OWNER/PRIVATE-BACKUP` below with your private repository name. The public project is for source review only.
+
 ```bash
 # Linux nodes (Nova, Mira, Orin)
-git clone git@github.com:MichealBreedlove/gitops-backup-work.git /opt/gitops-backup-work
+git clone git@github.com:OWNER/PRIVATE-BACKUP.git /opt/gitops-backup-work
 cd /opt/gitops-backup-work
 
 # Windows (Jasper — run in Git Bash or PowerShell)
-git clone git@github.com:MichealBreedlove/gitops-backup-work.git C:\gitops-backup-work
+git clone git@github.com:OWNER/PRIVATE-BACKUP.git C:\gitops-backup-work
 ```
 
 ---
@@ -201,8 +203,8 @@ After the first scheduled run:
 |---|---|---|
 | `Push permission denied` | Deploy key not added | Add `.pub` to GitHub repo deploy keys with write access |
 | `Sanitize report not found` | Skipped sanitization step | Always run `lab-sanitize.sh` before `lab-git-push.sh` |
-| `No git remote 'origin'` | Repo cloned wrong | `git remote add origin git@github.com:MichealBreedlove/gitops-backup-work.git` |
-| CI gate fails | Credential leaked | Check `sanitize-report.json`, fix the pattern gap in `lab-sanitize.sh` |
+| `No git remote 'origin'` | Repo cloned wrong | `git remote add origin git@github.com:OWNER/PRIVATE-BACKUP.git` |
+| CI check fails | Possible match or scanner error | Review the failing step privately and follow the [credential policy](../inventory/creds_policy.md) for a confirmed finding. |
 | Timer not firing | Systemd masked | `systemctl unmask lab-backup.timer && systemctl enable --now lab-backup.timer` |
 | Windows task not running | Execution policy | `Set-ExecutionPolicy RemoteSigned -Scope LocalMachine` |
 
@@ -229,7 +231,7 @@ After the first scheduled run:
 │   └── orin/                    # Proxmox-3 backup state
 ├── .github/
 │   └── workflows/
-│       └── secret-scan.yml      # CI gate
+│       └── secret-scan.yml      # Push and pull request checks
 └── docs/
     ├── setup.md                 # This file
     └── restore.md               # Restore runbook
