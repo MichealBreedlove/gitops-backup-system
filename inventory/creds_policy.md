@@ -1,23 +1,21 @@
 # Credential Policy — GitOps Backup System
 
 This document defines the credential handling policy for the homelab GitOps
-backup pipeline. It is referenced in the main README and enforced by
-`lab-sanitize.sh`, `Sanitize.ps1`, and the CI secret-scan gate.
+backup pipeline. The local sanitizers and the CI workflow support this policy.
 
 ---
 
 ## Policy Summary
 
-> **No credential, token, key, or secret of any kind is ever stored in this
-> repository — in any commit, branch, tag, or ref.**
+> Keep all credentials, tokens and keys out of every commit, branch and tag.
 
-This is enforced by three independent controls:
+Three controls help reduce this risk.
 
 | Layer | Control | Where |
 |---|---|---|
 | 1 | Pre-commit sanitization | `lab-sanitize.sh` / `Sanitize.ps1` |
-| 2 | CI hard gate | `.github/workflows/secret-scan.yml` |
-| 3 | Backup scope limits | Backup scripts never read key files |
+| 2 | Push and pull request checks | `.github/workflows/secret-scan.yml` |
+| 3 | Backup scope limits | Exclude sensitive files from snapshots |
 
 ---
 
@@ -77,7 +75,7 @@ Every backup commit includes a `sanitize-report.json` confirming:
 - How many redaction patterns were applied
 - That sanitization status is `complete`
 
-The CI `verify-backup` job checks for this report on every backup push.
+After both scans pass, the CI `verify-backup` job checks for this report on pushes whose head commit message starts with `backup(`. Missing reports trigger warnings. Incomplete reports fail the job.
 
 ---
 
