@@ -1,0 +1,18 @@
+{
+  "completed_utc": "2026-12-19T09:56:59+00:00",
+  "platform": "Windows",
+  "python": "3.12.16",
+  "fixture": "collector.ini",
+  "bytes": 142,
+  "sha256": "fa03a71a2b9c93dfa426d745dd0958508105ef291821a5c43796fddac0290e50",
+  "restores_verified": 5,
+  "corrupted_snapshots_rejected": 5,
+  "restore_and_verify_ms": [
+    2.227,
+    1.653,
+    2.589,
+    2.104,
+    2.406
+  ],
+  "median_ms": 2.227
+}

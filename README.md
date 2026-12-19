@@ -21,6 +21,29 @@ I built this project to make configuration changes easier to review and to docum
 
 The pattern scan uses ripgrep’s default ignore rules and skips Markdown and sanitization reports. The workflow lists the additional pattern-specific exclusions. A successful run only describes what these checks covered. If a job fails, distinguish a finding from a tool error before concluding what happened. Follow the [credential policy](inventory/creds_policy.md) for confirmed exposures.
 
+## Try the file restore drill
+
+The [fixture](tests/fixtures/collector.ini) represents one fictional collector. With the optional `LAB_REDACT_IPS=1` setting, the Linux sanitizer replaces private addresses with a marker. For example, a fictional configuration changes as follows.
+
+| Setting | Before redaction | After redaction |
+| --- | --- | --- |
+| Collector address | `endpoint = 10.254.251.47` | `endpoint = [IP_REDACTED]` |
+| Polling interval | `interval_seconds = 60` | `interval_seconds = 60` |
+
+The drill starts with the redacted file. It never contacts a host or runs the collector. From the repository root, use Python 3.12 with the standard library.
+
+```sh
+python -I -B tests/restore_drill.py
+```
+
+The [test](tests/restore_drill.py) calculates a reference SHA-256 digest from the fixture before creating any temporary snapshots. It checks the source, copies to a staging file, verifies the contents and settings, renames the file into place and checks the final digest. It then changes the retention period by one digit in the temporary backup. The second attempt must reject the changed file and leave its destination empty. Failure in either case exits with an error.
+
+### Recorded run
+
+On December 19, 2026, five trials on Windows with Python 3.12.16 restored the 142-byte file successfully. All five altered backups were rejected. The median successful restore and verification took **2.227 ms**, with a range of 1.653–2.589 ms. [See the five timings and fixture digest](docs/restore-drill-sample.json) or [check the automated runs](https://github.com/MichealBreedlove/gitops-backup-system/actions/workflows/restore-drill.yml).
+
+The timer covers the successful local restore from source verification through the final checksum. It excludes setup, the corruption test and cleanup. This exercise checks file integrity against a known reference. It leaves recovery of live services, credentials and data volumes untested.
+
 ## Recovery targets
 
 I aim to capture configuration changes at least daily and rebuild one node within **30 minutes**. These are targets. Actual recovery depends on the last usable snapshot, the replacement hardware and access to separately stored credentials and data backups.
