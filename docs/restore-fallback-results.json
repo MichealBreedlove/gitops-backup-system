@@ -1,0 +1,94 @@
+{
+  "completed_utc": "2026-12-19T18:34:05+00:00",
+  "platform": "Windows",
+  "python": "3.12.14",
+  "fixture": "collector.ini",
+  "bytes": 142,
+  "trials_per_case": 5,
+  "verified_trials": 30,
+  "results": {
+    "healthy": {
+      "verified_outcome": "newest",
+      "rejected_for": [],
+      "elapsed_ms": [
+        6.142,
+        6.425,
+        6.883,
+        6.36,
+        7.112
+      ],
+      "median_ms": 6.425
+    },
+    "missing": {
+      "verified_outcome": "older",
+      "rejected_for": [
+        "missing"
+      ],
+      "elapsed_ms": [
+        8.063,
+        8.161,
+        6.411,
+        14.618,
+        7.082
+      ],
+      "median_ms": 8.063
+    },
+    "changed_bytes": {
+      "verified_outcome": "older",
+      "rejected_for": [
+        "checksum"
+      ],
+      "elapsed_ms": [
+        7.921,
+        44.747,
+        6.776,
+        8.323,
+        6.151
+      ],
+      "median_ms": 7.921
+    },
+    "bad_ini": {
+      "verified_outcome": "older",
+      "rejected_for": [
+        "syntax"
+      ],
+      "elapsed_ms": [
+        9.554,
+        11.275,
+        8.575,
+        8.009,
+        8.238
+      ],
+      "median_ms": 8.575
+    },
+    "bad_retention": {
+      "verified_outcome": "older",
+      "rejected_for": [
+        "settings"
+      ],
+      "elapsed_ms": [
+        6.654,
+        7.223,
+        7.199,
+        6.971,
+        7.342
+      ],
+      "median_ms": 7.199
+    },
+    "no_valid_copy": {
+      "verified_outcome": "preserved",
+      "rejected_for": [
+        "checksum",
+        "settings"
+      ],
+      "elapsed_ms": [
+        3.854,
+        4.18,
+        3.61,
+        4.234,
+        3.475
+      ],
+      "median_ms": 3.854
+    }
+  }
+}

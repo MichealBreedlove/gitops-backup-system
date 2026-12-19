@@ -4,6 +4,12 @@ I built this project to make configuration changes easier to review and to docum
 
 [Portfolio case study](https://www.michealbreedlove.com/case-study-gitops-backups.html) · [Check results](https://github.com/MichealBreedlove/gitops-backup-system/actions/workflows/secret-scan.yml) · [Restore runbook](docs/restore.md)
 
+## What happens when the newest backup is unusable?
+
+[See the 30-trial recovery drill](docs/restore-fallback.md) · [Read the results](docs/restore-fallback-results.json) · [Run the Python test](tests/restore_fallback.py)
+
+I tested a fictional configuration file in disposable directories. In all 20 trials with a bad newest copy, the test recovered the older valid version. In five trials with two bad copies, it left the current file intact. The other five trials checked the healthy path. These timings cover file recovery only.
+
 ## Follow one backup
 
 1. **Collect.** The [Linux collector](scripts/lab-backup.sh) and [Windows collector](scripts/LabBackup.ps1) stage configuration and service information locally. The lab uses a [systemd timer](scripts/install_timer.sh) on Linux and a [scheduled task](scripts/SetupScheduledTask.ps1) on Windows.
